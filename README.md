@@ -28,110 +28,74 @@ Check the issue tracker for open issues that interest you. We look forward to re
 
 ## Run the project locally
 
-### Step 1 - Install Python
+### Step 1 - Install Python 3
 
-#### MacOS
-If you are using MacOS, you probably already have a version of Python installed on your machine. You can verify this by running the following command.
+To run this project locally, you need Python 3 installed on your machine. You can verify if Python 3 is installed by running:
 
+```shell
+$ python3 --version
+```
+or on Windows:
 ```shell
 $ python --version
-Python 2.7.2
 ```
 
-If your version of Python is Python 2.x.x, you also need to install Python3. This is because the PDF plugin only supports Python3. Follow the instructions in [this guide](https://docs.python-guide.org/starting/install3/osx/) to install Python3 properly.
+If you do not have Python 3 installed, download and install it from the [official Python website](https://www.python.org/downloads/).
 
-Once you are done, you will have two versions of Python on your machine; a version of python2 and a version of python3.
+### Step 2 - Verify Pip
 
-#### Ubuntu and other versions of Debian Linux
-
-Python 3 is pre-installed in these versions, which you can verify with `python3 -V`. Use `sudo apt install -y python3-pip` to install `pip` and verify with `pip3 -V`.
-
-### Step 2 - Install Pip
->
-> **INFO**
->
-> If pip is not already installed on your machine, download `get-pip.py` to install pip for the first time. Then run the following command to install it:
-> ```shell
-> $ python get-pip.py
-> ```
->
-
-Pip is most likely installed by default. However, you may need to upgrade pip to the latest version:
+Pip is package manager for Python and is usually installed by default with Python 3. You can verify it and upgrade to the latest version by running:
 
 ```shell
-$ pip install --upgrade pip
+$ python3 -m pip install --upgrade pip
 ```
 
-### Step 3 - Install the pip packages
+### Step 3 - Clone and Install dependencies
 
-Follow the steps below to clone the API-M documentation GitHub repository and to run the site on your local server.
+Follow the steps below to clone the API-M documentation GitHub repository and install the dependencies:
 
 1. Fork the GitHub repository: `https://github.com/wso2/docs-apim.git`
-2. Navigate to the place where you want to clone the repo.
-
-    Git clone the forked repository.
-
-    ```shell
-    $ git clone https://github.com/[git-username]/docs-apim.git
-    ```
-
-3. Navigate to the folder containing the repo that you cloned in step 3.2 on a terminal window.
-
-    For example:
-
-    ```shell
-    $ cd docs-apim/<Language-folder>/
-    ```
-
-    ```shell
-    $ cd docs-apim/en/
-    ```
-
-4. Install the required pip packages.
-
-    This will install MkDocs and the required theme, extensions, and plugins.
-
-    - If you are using Python2, use the following command:
-
-      ```shell
-      $ pip install -r requirements.txt
-      ```
-
-    - If you are using Python3, use the following command:
-
-      ```shell
-      $ pip3 install -r requirements.txt
-      ```
+2. Navigate to the directory where you want to clone the repo.
+3. Clone the forked repository:
+   ```shell
+   $ git clone https://github.com/[git-username]/docs-apim.git
+   ```
+4. Navigate to the language folder of the cloned repository:
+   ```shell
+   $ cd docs-apim/en/
+   ```
+5. Install the required packages listed in `requirements.txt`:
+   ```shell
+   $ pip3 install -r requirements.txt
+   ```
 
 ### Step 4 - Run MkDocs
-1. Run the following command to start the server and view the site on your local server.
 
-    ```shell
-    $ python3 -m mkdocs serve
-    ```
+1. Run the following command to start the local development server:
+   ```shell
+   $ python3 -m mkdocs serve
+   ```
 
-    > **NOTE:**
-    >
-    > If you are making changes and want to see them on the fly, run the following command to start the server and view the site on your local server.
-    > 1. Navigate to the `mkdocs.yml` file.
-    > 2. Change the following configuration to `false` as shown below. 
-    >     ```
-    >     #Breaks build if there's a warning
-    >     strict: false
-    >     ```
-    > 3. Run the following command to start the server and to make the server load only the changed items and display the changes faster. 
-    >
-    >    `python3 -m mkdocs serve --dirtyreload`
-  
-2. Open the following URL on a new browser window to view the API-M documentation site locally.
+   > **NOTE:**
+   >
+   > If you are making changes and want to see them on the fly, you can use the `--dirty` flag to make the server rebuild only the modified files, resulting in much faster reload times:
+   > 1. Navigate to the `mkdocs.yml` file.
+   > 2. Change the `strict` configuration to `false`:
+   >     ```yaml
+   >     strict: false
+   >     ```
+   > 3. Run the server with:
+   >     ```shell
+   >     $ python3 -m mkdocs serve --dirty
+   >     ```
 
-    [http://localhost:8000/getting-started/overview/](http://localhost:8000/getting-started/overview/)
+2. Open the following URL in a browser window to view the local site:
+   [http://localhost:8000/](http://localhost:8000/)
 
-> **NOTE:**
->
-> If you were running the `mkdocs serve --dirtyreload` command to run the MkDocs server, make sure to change the configuration in the `mkdocs.yml` file as follows before sending a pull request.
->
-> `strict: true` 
+   *(Note: The page will automatically redirect to the base path defined in the configuration, e.g., `/en/4.7.0/`)*
+
+> **IMPORTANT:**
+> Make sure to restore `strict: true` in `mkdocs.yml` before submitting your pull request. 
 
 ## License
 
